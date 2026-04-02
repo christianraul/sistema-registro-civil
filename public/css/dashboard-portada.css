@@ -117,13 +117,12 @@
 
 /* CABECERA SUPERIOR */
 .top-bar {
-    height: 60px;
-    background: #e9ecef;
+    height: 58px;
+    background: #ffffff;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0 25px;
-    border-bottom: 2px solid #0000a5;
 }
 
 .hamburger {
@@ -133,17 +132,91 @@
 .dashboard-label { font-weight: bold; color: #0000a5; margin-left: 10px; font-size: 14px; }
 .date-text { font-style: italic; font-size: 14px; color: #444; }
 
-.admin-profile { display: flex; align-items: center; gap: 10px; }
-.admin-info { text-align: right; }
-.admin-info strong { display: block; font-size: 12px; color: #0000a5; }
-.admin-info a { font-size: 10px; color: #d9534f; text-decoration: none; }
-.admin-icon-blue { font-size: 24px; color: #0000a5; }
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 0.8;
+}
+.admin-info {
+    text-align: right;
+}
+.admin-info strong {
+    display: block;
+    font-size: 15px;
+    color: #0000a5;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 600;
+}
+.admin-info a {
+    font-size: 10px;
+    color: #0a0a0a;
+    text-decoration: none;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 500;
+}
+.admin-info a:hover {
+    font-size: 10px;
+    font-family: "Google Sans", sans-serif;
+    color: #d9534f;
+    text-decoration: none;
+    font-weight: 500;
+}
+.admin-icon-blue {
+    font-size: 30px;
+    color: #0000a5;
+}
+.icon-notificacion{
+    padding-right: 15px;
+}
 
 /* CONTENIDO DASHBOARD */
 .dashboard-content {
     padding: 30px;
     flex: 1;
 }
+/* BUSCADOR MENU*/
+.search-container-menu{
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 2px;
+    border-radius: 25px;
+    background: #eae9e9;
+}
+.search-container-menu input{
+    width: 350px;
+    height: 40px;
+    padding: 8px 10px;
+    border:none;
+    outline: none;
+    border-radius: 25px;
+    background: #eae9e9;
+}
+.search-container-menu:hover{
+    border: 1px solid #0000a5;
+}
+.search-container-menu .icon-buscar{
+    padding: 8px 0 5px 13px;
+    font-size: 18px;
+    opacity: 0.5;
+}
+.btn-blue-search-menu{
+    background: #0000a5;
+    color: white;
+    border: none;
+    cursor: pointer;
+    width: 90px;
+    height: 35px;
+    padding-right: 5px;
+    padding-left: 5px;
+    margin-left: 10px;
+    border-radius: 50px;
+}
+.btn-blue-search-menu:hover{
+    background-color: #b02a37;
+    transform: translateY(-1px);
+}
+/* FIN DE BUSCADOR MENU*/
 
 .search-container {
     display: flex;

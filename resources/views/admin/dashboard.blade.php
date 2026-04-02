@@ -1,6 +1,7 @@
 @extends('layouts.dashboard-admin')
-@section('title', 'Dashboard')
+@section('title', 'Panel de Control')
 @section('content')
+    <h3 class="panel-title">Panel de Usuarios</h3>
     <div class="search-container">
         <input type="text" placeholder="Ingrese DNI...">
         <button class="btn-blue-search">🔍</button>
