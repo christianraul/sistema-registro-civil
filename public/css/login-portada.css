@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+/* --- RESET Y FONDO COMÚN --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #d6d6d6 url('https://www.transparenttextures.com/patterns/waves.png');
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    background-color: #0000a5;
+    color: white;
+    padding: 10px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo { font-size: 26px; font-weight: bold; }
+.nav-center { text-align: center; }
+.mun-title { font-size: 16px; font-weight: bold; }
+.gestion-text { font-size: 12px; font-style: italic; opacity: 0.9; }
+.btn-top-login {
+    background: white; border: none; padding: 5px 12px;
+    border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 5px;
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.main-content {
+    flex: 1; display: flex; justify-content: center; align-items: center; padding: 60px;
+}
+
+/* --- ESTILOS COMPARTIDOS CABECERAS --- */
+.card-header-blue, .info-header-blue {
+    background-color: #0000a5;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+}
+.titulo-login-title {
+    font-family: "Google Sans", sans-serif;
+    font-weight: 650;
+}
+
+/* --- VISTA: LOGIN (NUEVA) --- */
+.login-card {
+    width: 320px; /* Más angosta que las otras según la imagen */
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+.login-card-body { padding: 20px 30px 30px 30px; }
+
+.avatar-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+img{
+    height: 80px;
+}
+
+.user-avatar {
+    font-size: 80px;
+    color: #0000a5;
+}
+.text-name{
+    font-family: "Google Sans", sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.form-group { margin-bottom: 15px; margin-top: 15px }
+.form-group label {
+    display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px;
+}
+
+.input-with-icon {
+    background: white;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #0000a5; /* Estilo de línea inferior azul */
+}
+
+.input-with-icon .icon { padding: 5px 8px; font-size: 14px; }
+.input-with-icon input {
+    border: none; outline: none; padding: 8px; width: 100%;
+}
+
+.remember-me {
+    display: flex; align-items: center; gap: 5px; margin-bottom: 20px;
+}
+.remember-me label { font-size: 10px; color: #444; }
+
+.btn-ingresar {
+    background-color: #0000a5;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-family: "Google Sans", sans-serif;
+}
+.btn-ingresar:hover{
+    background-color: #006b44;
+    color: white;
+}
+.login-icon-text{
+    font-family: "Google Sans", sans-serif;
+}
+/* --- VISTA: BÚSQUEDA (Manteniendo lo anterior) --- */
+.search-card { width: 420px; text-align: center; }
+.search-card-body { background-color: #d6d6d6; padding: 30px; border-radius: 0 0 8px 8px; }
+.input-dni { width: 100%; padding: 10px; border: 1px solid #0000a5; margin-bottom: 15px; }
+.btn-search { background-color: #0000a5; color: white; border: none; padding: 8px 20px; border-radius: 4px; }
+
+/* --- VISTA: INFORMACIÓN (Manteniendo lo anterior) --- */
+.info-card { background: white; width: 100%; max-width: 650px; border-radius: 4px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+.info-card-body { padding: 30px; }
+.user-table { width: 100%; margin-bottom: 20px; }
+.user-table td { padding: 4px 0; font-size: 14px; }
+.btn-green { background-color: #006b44; color: white; border: none; padding: 10px; border-radius: 5px; width: 130px; font-size: 11px; cursor: pointer; }
+.btn-back { background-color: #0000a5; color: white; border: none; padding: 7px 20px; border-radius: 6px; cursor: pointer; }
+
+

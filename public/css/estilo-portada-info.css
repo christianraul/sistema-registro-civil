@@ -1,0 +1,143 @@
+/* --- CONFIGURACIÓN GLOBAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f0f0f0 url('https://www.transparenttextures.com/patterns/waves.png');
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- NAVBAR (Común para ambas vistas) --- */
+.navbar {
+    background-color: #0000a5;
+    color: white;
+    padding: 10px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-center { text-align: center; }
+.mun-title { font-size: 1.1rem; text-transform: none; }
+.gestion-text { font-size: 0.8rem; font-style: italic; }
+
+.btn-top-login {
+    background: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* --- TARJETAS (Búsqueda e Información) --- */
+.search-card, .info-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 600px; /* Un poco más ancha para la tabla */
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.info-header {
+    background-color: #0000a5;
+    color: white;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+}
+
+.info-body {
+    padding: 30px;
+}
+
+/* --- TABLA DE DATOS --- */
+.user-data {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.user-data td {
+    padding: 5px 0;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.user-data td:first-child {
+    width: 40%;
+    font-weight: 500;
+}
+
+/* --- ELEMENTOS DE LA SEGUNDA IMAGEN --- */
+.divider {
+    border: 0;
+    border-top: 1px solid #0000a5;
+    margin: 20px 0;
+}
+
+.docs-msg {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.docs-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-doc {
+    background-color: #006b44; /* Verde oscuro de la imagen */
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    width: 120px;
+    cursor: pointer;
+}
+
+.card-note {
+    font-size: 0.75rem;
+    color: #999;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.footer-left {
+    font-size: 0.8rem;
+    line-height: 1.2;
+}
+
+.btn-back {
+    background-color: #0000a5;
+    color: white;
+    border: none;
+    padding: 6px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}

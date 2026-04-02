@@ -1,0 +1,52 @@
+/* --- ESTILOS DE ALERTAS LARAVEL --- */
+.container-alerts {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    width: 350px;
+}
+
+.alert {
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideInAlert 0.5s ease forwards;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Colores según la sesión de Laravel */
+.alert-success {
+    background-color: #10b981; /* Verde esmeralda */
+    border-left: 5px solid #059669;
+}
+
+.alert-danger {
+    background-color: #ef4444; /* Rojo suave */
+    border-left: 5px solid #dc2626;
+}
+
+.alert ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* Animación de entrada */
+@keyframes slideInAlert {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Clase para desvanecer al cerrar */
+.fade-out {
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.5s ease;
+}

@@ -1,0 +1,369 @@
+/* --- ESTILOS BASE DEL MODAL (Corregido para Scroll Manual) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Mantenemos arriba para el slide-down */
+
+    z-index: 9999;
+
+    /* --- CAMBIOS PARA EL SCROLL --- */
+    overflow-y: auto;       /* 1. PERMITE EL SCROLL VERTICAL */
+    padding: 20px 0;        /* 2. ESPACIO PARA QUE EL MODAL NO PEGUE AL BORDE AL BAJAR */
+    /* ------------------------------ */
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* El cuadro del modal con animación */
+.modal-dialog-animated {
+    background: white;
+    border-radius: 8px;
+    /* Cambia width: 100% por un ancho basado en el viewport o usa box-sizing */
+    width: 95%;
+    max-width: 450px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+    /* Asegura que el padding no sume al ancho total */
+    box-sizing: border-box !important;
+
+    /* Centrado horizontal correcto sin márgenes que empujen hacia afuera */
+    margin-left: auto;
+    margin-right: auto;
+
+    transform: translateY(-50px);
+    transition: transform 0.3s ease-out;
+}
+
+/* --- ESTADO ACTIVO --- */
+.modal-overlay {
+    /* ... tus otros estilos ... */
+    overflow-y: auto;
+    overflow-x: hidden !important; /* BLOQUEA el scroll horizontal para siempre */
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-overlay.active .modal-dialog-animated {
+    transform: translateY(0);
+}
+
+/* --- ESTILOS INTERNOS --- */
+.modal-header-blue {
+    background-color: #0000a5;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Asegura que el body no se corte */
+.modal-body {
+    padding: 25px;
+    overflow: visible; /* IMPORTANTE para que Select2 no se oculte */
+}
+
+/* ... resto de estilos de formularios y botones que tenías ... */
+/* --- ESTILO DE INPUTS Y BOTONES --- */
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    outline: none;
+    color: #333;
+}
+
+/* Efecto al hacer clic en el input */
+.form-group input:focus, .form-group select:focus {
+    border-color: #0000a5;
+    box-shadow: 0 0 0 3px rgba(0, 0, 165, 0.1);
+}
+
+/* Botones con estilo moderno */
+.btn-cancel {
+    background: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cancel:hover { background: #e5e7eb; }
+
+.btn-confirm-blue {
+    background: #0000a5;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: 0.2s;
+}
+
+.btn-confirm-blue:hover {
+    background: #000080;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* --- ALERTA FLOTANTE (TOAST) --- */
+#custom-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    z-index: 10000;
+    display: none; /* Oculto por defecto */
+    animation: slideInRight 0.4s ease forwards;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.toast-success { background: #10b981; } /* Verde */
+.toast-error { background: #ef4444; }   /* Rojo */
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.label-input{
+    padding: 5px;
+}
+.modal-footer-btns{
+    display: flex;
+    justify-content: flex-end; /* Alinea a la derecha */
+    gap: 10px; /* Separa los botones entre sí */
+    padding: 10px 0 0 0;
+}
+
+/* Contenedor principal del panel */
+.panel-usuarios-container {
+    padding: 20px 0;
+    width: 100%;          /* 🔥 IMPORTANTE */
+}
+
+.panel-title {
+    color: #0000a5;
+    border-bottom: 2px solid #0000a5;
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+/* Botón de cerrar (la X) */
+.close-modal {
+    background: none !important;
+    border: none !important;
+    color: white !important; /* Blanco para resaltar sobre el azul #0000a5 */
+    font-size: 28px !important; /* Tamaño adecuado */
+    font-weight: 300; /* Un poco más delgado para verse elegante */
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    margin: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+/* Efecto al pasar el mouse */
+.close-modal:hover {
+    color: #ff4d4d !important; /* Un rojo suave o puedes dejarlo en blanco con opacidad */
+    transform: scale(1.2); /* Crece un poquito al señalarlo */
+}
+
+/* Asegurar alineación en el header */
+.modal-header-blue {
+    background-color: #0000a5;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px 8px 0 0; /* Redondeado solo arriba */
+}
+
+/* LA MAGIA: Alineación opuesta */
+.table-header-actions {
+    display: flex !important;
+    flex-direction: row !important; /* 🔥 FUERZA HORIZONTAL */
+    align-items: center !important;
+    width: 100%;
+}
+
+/* Estilo del buscador */
+.search-container {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+}
+
+.search-container input {
+    padding: 8px 12px;
+    border: 1px solid #0000a5;
+    border-right: none; /* Une el input con el botón */
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    width: 200px;
+}
+
+.btn-search-blue {
+    background: #0000a5;
+    color: white;
+    border: 1px solid #0000a5;
+    padding: 8px 12px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-search-blue:hover {
+    background: #000075;
+}
+
+/* Botón Registrar (Verde como en tu imagen) */
+.btn-add-new {
+    background-color: #006b44;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+  /*  transition: 0.3s;*/
+    margin-left: 10px;
+}
+
+.btn-add-new:hover {
+    background-color: #005234;
+    /*transform: scale(1.04);*/
+}
+
+/* Ajuste responsivo para celulares */
+@media (max-width: 600px) {
+    .table-header-actions {
+        flex-direction: column; /* Se apilan en móvil */
+        align-items: flex-start;
+    }
+
+    .search-container {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .search-container input {
+        flex: 1; /* El buscador ocupa todo el ancho en móvil */
+    }
+}
+
+
+/* Contenedor principal para alinear en la misma línea */
+.grupo-busqueda-ajustado {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px; /* Espacio de separación entre input y botón */
+    width: 100%;
+    margin-bottom: 15px; /* Espacio con el siguiente campo */
+    padding-top: 10px;
+}
+
+/* Forzar que el input no ocupe toda la fila solo */
+.grupo-busqueda-ajustado .input-busqueda {
+    flex: 1 !important; /* Toma el espacio disponible */
+    margin-bottom: 0 !important; /* Quita el margen de Bootstrap que lo empuja */
+    height: 40px !important;
+    border: 1px solid #0000a5 !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+}
+
+/* El botón de la lupa */
+.btn-lupa-institucional {
+    background-color: #0000a5 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    width: 45px !important;
+    height: 40px !important; /* Misma altura que el input */
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0; /* Evita que el botón se achique */
+}
+
+.btn-lupa-institucional:hover {
+    background-color: #000080 !important;
+}
+
+
+/* ============================================================
+   CORRECCIÓN PROFESIONAL DE SELECT2 (SISREG)
+   - Texto a la izquierda
+   - 'X' de limpiar a la derecha (junto a la flecha)
+   - Altura compacta y alineación perfecta
+============================================================ */
+/* 1. Igualar la altura del contenedor al de Bootstrap (38px o 40px según tu config) */
+.select2-container--default .select2-selection--single {
+    height: 38px !important; /* Altura estándar de Bootstrap */
+    border: 1px solid #dee2e6 !important; /* Color de borde de Bootstrap */
+    border-radius: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* 2. Ajustar el texto interno para que no se vea pegado arriba */
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 38px !important; /* Misma altura que el contenedor para centrar */
+    padding-left: 12px !important;
+    color: #212529 !important; /* Color de texto de Bootstrap */
+    font-size: 1rem !important;
+}
+
+/* 3. Ajustar la flecha derecha para que esté centrada */
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 36px !important;
+    top: 1px !important;
+    right: 5px !important;
+}
+
+/* 4. Quitar la "X" del lado izquierdo si aparece (ya lo movimos antes, pero aseguramos) */
+.select2-container--default .select2-selection--single .select2-selection__clear {
+    position: absolute !important;
+    right: 35px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+}

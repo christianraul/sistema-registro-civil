@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee") no-repeat center;
+    background-size: cover;
+}
+
+/* CONTENEDOR */
+
+.login-container {
+    width: 750px;
+    height: 450px;
+    display: flex;
+    box-shadow: 00px 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* LADO IZQUIERDO */
+
+.left {
+    width: 50%;
+    background: url("https://images.unsplash.com/photo-1519681393784-d120267933ba") center/cover;
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left h1 {
+    font-size: 60px;
+    line-height: 60px;
+    margin-bottom: 20px;
+}
+
+.left p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.social-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.social-buttons button {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+}
+
+.facebook {
+    background: #3b5998;
+}
+
+.twitter {
+    background: #1da1f2;
+}
+
+/* LADO DERECHO */
+
+.right {
+    width: 50%;
+    background: #f2f2f2;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right h2 {
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #4a5a8a;
+    background: none;
+    padding: 8px;
+    outline: none;
+}
+
+.login-btn {
+    align-self: flex-end;
+    background: #4a5a8a;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    background: #364372;
+}
+
+.register {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.register a {
+    color: #4a5a8a;
+    text-decoration: none;
+    font-weight: bold;
+}
