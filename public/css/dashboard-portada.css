@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
 /* --- RESET --- */
 * {
     margin: 0;
@@ -8,42 +10,48 @@
 
 .dashboard-body {
     display: flex;
-    background-color: #f0f2f5;
+    background-color: #eae9e9;
     min-height: 100vh;
 }
 
 /* --- SIDEBAR IZQUIERDO --- */
 .sidebar {
     width: 260px;
-    background-color: #0000a5;
-    color: white;
+    background-color: #eae9e9;
+    color: #000000;
     transition: width 0.3s ease;
     flex-shrink: 0;
     z-index: 100;
 }
-
 .sidebar.mini {
     width: 70px;
 }
 
 .sidebar-header {
-    padding: 20px 10px;
+    padding: 40px 10px;
     text-align: center;
     border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-family: "Google Sans", sans-serif;
 }
-
-.user-avatar-white {
+.user-avatar-white img{
     width: 60px;
     height: 60px;
-    background: white;
-    color: #0000a5;
-    border-radius: 50%;
-    margin: 0 auto 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    transition: 0.3s;
+   margin-bottom: 20px;
+}
+.sidebar-header .header-text .titulo-sidebar-menu{
+    font-family: "Google Sans", sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    padding-top: 15px;
+}
+.inicio-text-siderbar{
+    text-decoration: none;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+}
+.text-inicio{
+    padding-left: 25px ;
 }
 
 .sidebar.mini .user-avatar-white {
@@ -52,6 +60,7 @@
 
 .sidebar.mini .header-text, .sidebar.mini .text, .sidebar.mini .arrow {
     display: none;
+    color: #0000a5;
 }
 
 .sidebar-menu ul { list-style: none; }
@@ -61,16 +70,31 @@
 }
 
 .sidebar-menu li:hover {
-    background: rgb(0, 19, 129);
-    color: #ffffff; }
+    border-right: 8px solid #0000a5;
+    background-color: #b6d4fe;
+    color: #ffffff;
+}
 
-.menu-item-main {
+#menu-item-main {
     display: flex;
-    align-items:
-        center; gap: 15px; }
-.icon { font-size: 20px;
+    align-items: center;
+    gap: 15px;
+}
+
+.has-submenu .text-siderbar .texto{
+    font-family: "Google Sans", sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    padding-left: 5px;
+    color:#0a0a0a;
+}
+
+.icon{
+    font-size: 20px;
     min-width: 30px;
-    text-align: center; }
+    color:#0a0a0a;
+}
+
 .arrow {
     margin-left: auto;
     font-size: 12px;
@@ -94,6 +118,8 @@
     font-size: 13px;
     display: block;
     padding: 4px 0;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 400;
 }
 .submenu li{
     padding-top: 8px;
@@ -102,10 +128,12 @@
 
 .submenu li:hover {
     background-color: #ffffff;
-    font-weight: bold;
     border-radius: 10px 10px 10px 10px;
 }
-
+.submenu a:hover{
+    color:#0000a5;
+    font-weight: 500;
+}
 
 /* --- CONTENEDOR PRINCIPAL --- */
 .main-wrapper {
