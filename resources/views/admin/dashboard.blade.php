@@ -1,176 +1,111 @@
 @extends('layouts.dashboard-admin')
 @section('title', 'Panel de Control')
 @section('content')
-    <h3 class="panel-title">Panel de Usuarios</h3>
-    <div class="search-container">
-        <input type="text" placeholder="Ingrese DNI...">
-        <button class="btn-blue-search">🔍</button>
-    </div>
-
-    <h4 class="section-title">Datos Generales</h4>
+    <p class="texto-presentacion-dashboard">Panel de Control</p>
+    <p class="sub-texto-presentacion-dashboard">Bienvenido al Sistema de Registro Civil Municipal. <br>
+        Aqui encontrará un resumen en tiempo real de los trámites
+        y registros realizados durante la jornado de hoy.</p><br>
 
     <div class="stats-grid">
-        <div class="stat-card">
-            <div class="card-blue-head">POBLACIÓN</div>
-            <div class="card-white-body">👥 1202 Hab.</div>
+        <div class="stat-card-agregar">
+            <div class="icon-agregar-dashboard"><i class="bi bi-plus-circle-fill"></i></div>
+            <div class="card-white-body-agregar">Gestión de <br> Trámites</div>
+            <div class="texto-tramite"><p>Inicie un nuevo proceso <br>administrativo hoy.</p></div>
+            <div class="btn-body-agregar"><button type="submit">Nuevo Trámite</button></div>
         </div>
-        <div class="stat-card">
-            <div class="card-blue-head">Varones</div>
-            <div class="card-white-body">♂️ 448 Hab.</div>
+        <div class="stat-card-dashboard">
+            <div class="icon-card"><i class="bi bi-person-heart"></i> <p class="texto-card">HOY</p></div>
+            <div class="card-white-body-cantidad">{{ $nacimientos }}</div>
+            <div class="card-white-body">Nacimientos </div>
+            <div class="card-white-body-end">Actualizado hoy.</div>
         </div>
-        <div class="stat-card">
-            <div class="card-blue-head">Mujeres</div>
-            <div class="card-white-body">♀️ 586 Hab.</div>
+        <div class="stat-card-dashboard">
+            <div class="icon-card"><i class="bi bi-heart-fill"></i> <p class="texto-card">HOY</p></div>
+            <div class="card-white-body-cantidad">{{ $matrimonios }}</div>
+            <div class="card-white-body">Matrimonios </div>
+            <div class="card-white-body-end">Actualizado hoy.</div>
         </div>
-    </div>
-    <h4 class="section-title">Actas</h4>
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="card-blue-head">Nacimiento</div>
-            <div class="card-white-body">👥 {{ $nacimientos }} actas</div>
-        </div>
-        <div class="stat-card">
-            <div class="card-blue-head">Matrimonio</div>
-            <div class="card-white-body">♂️ {{ $matrimonios }} actas</div>
-        </div>
-        <div class="stat-card">
-            <div class="card-blue-head">Defunción</div>
-            <div class="card-white-body">♀️ {{ $defunciones }} actas</div>
+        <div class="stat-card-dashboard">
+            <div class="icon-card"><i class="bi bi-archive-fill"></i> <p class="texto-card">HOY</p></div>
+            <div class="card-white-body-cantidad">{{ $defunciones }}</div>
+            <div class="card-white-body">Defunciones </div>
+            <div class="card-white-body-end">Actualizado hoy.</div>
         </div>
     </div>
-
-    <h4 class="section-title">Actividad Reciente</h4>
-    <div class="table-card">
-        <table class="main-table">
-            <thead>
-            <tr>
-                <th>Fecha</th>
-                <th>Tipo de Acta</th>
-                <th>Nombre / Titular</th>
-                <th>Registrador</th>
-                <th>Estado</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>14/03/2026</td>
-                <td>Nacimiento</td>
-                <td>Jose Ivan Castro</td>
-                <td>Admin_01</td>
-                <td><span class="status-done">Activo</span></td>
-            </tr>
-            <tr>
-                <td>14/03/2026</td>
-                <td>Matrimonio</td>
-                <td>Cano & Ramos</td>
-                <td>Admin_02</td>
-                <td><span class="status-pending">Pendiente</span></td>
-            </tr>
-            </tbody>
-        </table>
+    <div class="stats-grid-acciones">
+        <div class="texto-acciones">
+            <p class="texto-acciones-rapidas">Acciones Rápidas</p>
+            <div class="stat-card-acciones">
+                <ul class="nav-acciones">
+                    <a href="" class="link-acciones">
+                            <li class="nav-link-acciones">
+                                <span class="icon-link-acciones"><i class="bi bi-person-fill-add"></i></span>
+                                <span class="texto-link-acciones">Registro de  Ciudadano<br>
+                                    <p class="subtexto-link-acciones">Alta de Nuevo Perfil Civil</p>
+                                </span>
+                            </li>
+                    </a>
+                    <a href="" class="link-acciones">
+                        <li class="nav-link-acciones">
+                            <span class="icon-link-acciones"><i class="bi bi-search"></i></span>
+                            <span class="texto-link-acciones">Buscar Persona<br>
+                                <p class="subtexto-link-acciones">Consulta de base de datos</p>
+                            </span>
+                        </li>
+                    </a>
+                    <a href="" class="link-acciones">
+                        <li class="nav-link-acciones">
+                            <span class="icon-link-acciones"><i class="bi bi-file-earmark-text-fill"></i></span>
+                            <span class="texto-link-acciones">Generar Acta<br>
+                                    <p class="subtexto-link-acciones">Emisión de certificados</p>
+                                </span>
+                        </li>
+                    </a>
+                </ul>
+            </div>
+        </div>
+        <div class="texto-acciones">
+            <p class="texto-acciones-rapidas">Actividades Recientes</p>
+            <div class="stat-card-tabla">
+                <div class="table-card">
+                    <table class="main-table">
+                        <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo de Acta</th>
+                            <th>Nombre / Titular</th>
+                            <th>Registrador</th>
+                            <th>Estado</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>14/03/2026</td>
+                            <td>Nacimiento</td>
+                            <td>Jose Ivan Castro</td>
+                            <td>Admin_01</td>
+                            <td><span class="status-done">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td>14/03/2026</td>
+                            <td>Matrimonio</td>
+                            <td>Cano & Ramos</td>
+                            <td>Admin_02</td>
+                            <td><span class="status-pending">Pendiente</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
 
-
-    {{--
-     <div id="loader" class="loader-container">
-         <div class="spinner-border text-primary" role="status"></div>
-         <p class="mt-3">Sistema de Registro Civil
-             Inicializando plataforma...</p>
-     </div>
-
-     <div id="contenido" style="display:none;">
-         <div class="d-flex">
-
-             @include('components.sidebar')
-
-             <div class="flex-grow-1">
-
-                 @include('components.topbar')
-
-                 <main class="p-3 ">
-                     <h4>Panel de Control</h4>
-                     <div class="row g-3 mt-2">
-
-                         <div class="col-md-3">
-
-                             <div class="card shadow-sm">
-
-                                 <div class="card-body">
-
-                                     <h6 class="text-muted">Nacimientos registrados</h6>
-
-                                     <h3>{{ $nacimientos }}</h3>
-
-                                     <i class="bi bi-person-plus text-success"></i>
-
-                                 </div>
-
-                             </div>
-
-                         </div>
-
-                         <div class="col-md-3">
-
-                             <div class="card shadow-sm">
-
-                                 <div class="card-body">
-
-                                     <h6 class="text-muted">Matrimonios</h6>
-
-                                     --}}{{-- <h3>{{ $matrimonios }}</h3> --}}{{--
-
-                                     <i class="bi bi-heart text-danger"></i>
-
-                                 </div>
-
-                             </div>
-
-                         </div>
-
-                         <div class="col-md-3">
-
-                             <div class="card shadow-sm">
-
-                                 <div class="card-body">
-
-                                     <h6 class="text-muted">Defunciones</h6>
-
-                                     --}}{{-- <h3>{{ $defunciones }}</h3> --}}{{--
-
-                                     <i class="bi bi-file-earmark-x text-dark"></i>
-
-                                 </div>
-
-                             </div>
-
-                         </div>
-
-                         <div class="col-md-3">
-
-                             <div class="card shadow-sm">
-
-                                 <div class="card-body">
-
-                                     <h6 class="text-muted">Registradores</h6>
-
-                                     <h3>{{ $usuarios }}</h3>
-
-                                     <i class="bi bi-people text-primary"></i>
-
-                                 </div>
-
-                             </div>
-
-                         </div>
-
-                     </div>
-                 </main>
-
-             </div>
-
-         </div>
-     </div>
-     --}}
+    {{--<div id="loader" class="loader-container">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-3">Sistema de Registro Civil - Inicializando plataforma...</p>
+    </div>
+    <div id="contenido" style="display: none;">
+    </div>
     <script>
         window.onload = function() {
 
@@ -182,5 +117,5 @@
             }, 2000); // 5 segundos
 
         }
-    </script>
+    </script>--}}
 @endsection
