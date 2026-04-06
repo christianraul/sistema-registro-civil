@@ -10,57 +10,39 @@
         <div class="stat-card-agregar">
             <div class="icon-agregar-dashboard"><i class="bi bi-plus-circle-fill"></i></div>
             <div class="card-white-body-agregar">Gestión de <br> Trámites</div>
-            <div class="texto-tramite"><p>Inicie un nuevo proceso <br>administrativo hoy.</p></div>
+            <div class="texto-tramite">
+                <p>Inicie un nuevo proceso <br>administrativo hoy.</p>
+            </div>
             <div class="btn-body-agregar"><button type="submit">Nuevo Trámite</button></div>
         </div>
-        <div class="stat-card-dashboard">
-            <div class="icon-card"><i class="bi bi-person-heart"></i> <p class="texto-card">HOY</p></div>
-            <div class="card-white-body-cantidad">{{ $nacimientos }}</div>
-            <div class="card-white-body">Nacimientos </div>
-            <div class="card-white-body-end">Actualizado hoy.</div>
-        </div>
-        <div class="stat-card-dashboard">
-            <div class="icon-card"><i class="bi bi-heart-fill"></i> <p class="texto-card">HOY</p></div>
-            <div class="card-white-body-cantidad">{{ $matrimonios }}</div>
-            <div class="card-white-body">Matrimonios </div>
-            <div class="card-white-body-end">Actualizado hoy.</div>
-        </div>
-        <div class="stat-card-dashboard">
-            <div class="icon-card"><i class="bi bi-archive-fill"></i> <p class="texto-card">HOY</p></div>
-            <div class="card-white-body-cantidad">{{ $defunciones }}</div>
-            <div class="card-white-body">Defunciones </div>
-            <div class="card-white-body-end">Actualizado hoy.</div>
-        </div>
+        {{-- CARD DINAMICAS --}}
+        @foreach ($stats as $stat)
+            <div class="stat-card-dashboard">
+                <div class="icon-card">
+                    <i class="bi {{ $stat['icon'] }}"></i>
+                    <p class="texto-card">HOY</p>
+                </div>
+                <div class="card-white-body-cantidad">{{ $stat['cantidad'] }}</div>
+                <div class="card-white-body">{{ $stat['titulo'] }} </div>
+                <div class="card-white-body-end">Actualizado hoy.</div>
+            </div>
+        @endforeach
     </div>
     <div class="stats-grid-acciones">
         <div class="texto-acciones">
             <p class="texto-acciones-rapidas">Acciones Rápidas</p>
             <div class="stat-card-acciones">
                 <ul class="nav-acciones">
-                    <a href="" class="link-acciones">
+                    @foreach ($acciones_rapidas as $acciones)
+                        <a href="{{ $acciones['url'] }}" class="link-acciones">
                             <li class="nav-link-acciones">
-                                <span class="icon-link-acciones"><i class="bi bi-person-fill-add"></i></span>
-                                <span class="texto-link-acciones">Registro de  Ciudadano<br>
-                                    <p class="subtexto-link-acciones">Alta de Nuevo Perfil Civil</p>
+                                <span class="icon-link-acciones"><i class="bi {{ $acciones['icon'] }}"></i></span>
+                                <span class="texto-link-acciones">{{ $acciones['titulo'] }}<br>
+                                    <p class="subtexto-link-acciones">{{ $acciones['subtitulo'] }}</p>
                                 </span>
                             </li>
-                    </a>
-                    <a href="" class="link-acciones">
-                        <li class="nav-link-acciones">
-                            <span class="icon-link-acciones"><i class="bi bi-search"></i></span>
-                            <span class="texto-link-acciones">Buscar Persona<br>
-                                <p class="subtexto-link-acciones">Consulta de base de datos</p>
-                            </span>
-                        </li>
-                    </a>
-                    <a href="" class="link-acciones">
-                        <li class="nav-link-acciones">
-                            <span class="icon-link-acciones"><i class="bi bi-file-earmark-text-fill"></i></span>
-                            <span class="texto-link-acciones">Generar Acta<br>
-                                    <p class="subtexto-link-acciones">Emisión de certificados</p>
-                                </span>
-                        </li>
-                    </a>
+                        </a>
+                    @endforeach
                 </ul>
             </div>
         </div>
@@ -70,29 +52,29 @@
                 <div class="table-card">
                     <table class="main-table">
                         <thead>
-                        <tr>
-                            <th>Fecha</th>
-                            <th>Tipo de Acta</th>
-                            <th>Nombre / Titular</th>
-                            <th>Registrador</th>
-                            <th>Estado</th>
-                        </tr>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Tipo de Acta</th>
+                                <th>Nombre / Titular</th>
+                                <th>Registrador</th>
+                                <th>Estado</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <tr>
-                            <td>14/03/2026</td>
-                            <td>Nacimiento</td>
-                            <td>Jose Ivan Castro</td>
-                            <td>Admin_01</td>
-                            <td><span class="status-done">Activo</span></td>
-                        </tr>
-                        <tr>
-                            <td>14/03/2026</td>
-                            <td>Matrimonio</td>
-                            <td>Cano & Ramos</td>
-                            <td>Admin_02</td>
-                            <td><span class="status-pending">Pendiente</span></td>
-                        </tr>
+                            <tr>
+                                <td>14/03/2026</td>
+                                <td>Nacimiento</td>
+                                <td>Jose Ivan Castro</td>
+                                <td>Admin_01</td>
+                                <td><span class="status-done">Activo</span></td>
+                            </tr>
+                            <tr>
+                                <td>14/03/2026</td>
+                                <td>Matrimonio</td>
+                                <td>Cano & Ramos</td>
+                                <td>Admin_02</td>
+                                <td><span class="status-pending">Pendiente</span></td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -100,7 +82,7 @@
         </div>
     </div>
 
-    {{--<div id="loader" class="loader-container">
+    {{-- <div id="loader" class="loader-container">
         <div class="spinner-border text-primary" role="status"></div>
         <p class="mt-3">Sistema de Registro Civil - Inicializando plataforma...</p>
     </div>
@@ -117,5 +99,5 @@
             }, 2000); // 5 segundos
 
         }
-    </script>--}}
+    </script> --}}
 @endsection

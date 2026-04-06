@@ -8,21 +8,51 @@ use App\Models\ActaNacimiento;
 use App\Models\ActaMatrimonio;
 use App\Models\ActaDefuncion;
 use App\Models\Usuario;
+
 class DashboardController extends Controller
 {
     public function index()
     {
-        $nacimientos = ActaNacimiento::count();
-        $matrimonios = ActaMatrimonio::count();
-        $defunciones = ActaDefuncion::count();
-        $usuarios = Usuario::count();
+        $stats = [
+            [
+                'icon' => 'bi-person-heart',
+                'cantidad' => ActaNacimiento::count(),
+                'titulo' => 'Nacimientos',
+            ],
+            [
+                'icon' => 'bi-heart-fill',
+                'cantidad' => ActaMatrimonio::count(),
+                'titulo' => 'Matrimonios',
+            ],
+            [
+                'icon' => 'bi-archive-fill',
+                'cantidad' => ActaDefuncion::count(),
+                'titulo' => 'Defunciones',
+            ],
+           
+        ];
 
-        return view('admin.dashboard', compact(
-            'nacimientos',
-            'matrimonios',
-            'defunciones',
-            'usuarios'
-        ));
-        return view('admin.dashboard'); // tu vista admin/dashboard.blade.php
+        $acciones_rapidas=[
+             [
+                'url' => route('registrador.personas.index'),
+                'icon' => 'bi-person-fill-add',
+                'titulo' => 'Registro del Ciudadano',
+                'subtitulo' => 'Alta de Nuevo Perfil Civil',
+
+            ],
+            [
+                'url' => route('registrador.personas.index'),
+                'icon' => 'bi-search',
+                'titulo' => 'Buscar Persona',
+                'subtitulo' => 'Consulta de Base de Datos',
+            ],
+            [
+                'url' => route('registrador.personas.index'),
+                'icon' => 'bi-file-earmark-text-fill',
+                'titulo' => 'Generar Acta',
+                'subtitulo' => 'Emisión de certificados',
+            ] 
+        ];
+        return view('admin.dashboard', compact('stats', 'acciones_rapidas'));
     }
 }
