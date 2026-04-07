@@ -28,7 +28,18 @@
                 </li>
             @endif
 
-
+            <li class="has-submenu" id="menu-nacimiento">
+                <div id="menu-item-main" class="text-siderbar">
+                    <a href="{{route('admin.usuarios.index')}}" class="inicio-text-siderbar">
+                        <span class="icon"><i class="bi bi-person-standing"></i></span>
+                        <span class="text-inicio">Ciudadanos</span>
+                    </a>
+                </div>
+                <ul class="submenu">
+                    <li><a href="{{route('registrador.nacimiento.index')}}">Registro <br>Nacimiento</a></li>
+                    <li><a href="#">Reporte Acta</a></li>
+                </ul>
+            </li>
             <li class="has-submenu" id="menu-nacimiento">
                 <div id="menu-item-main" class="text-siderbar" onclick="toggleSubmenu('menu-nacimiento')">
                     <span class="icon"><i class="bi bi-person-heart"></i></span>

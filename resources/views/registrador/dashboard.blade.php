@@ -13,7 +13,7 @@
 
         <div class="flex-grow-1">
 
-            @include('components.topbar')
+           {{--  @include('components.topbar') --}}
 
             <main class="p-4 mb-2">
                 <div id="contenido" style="display:none;">

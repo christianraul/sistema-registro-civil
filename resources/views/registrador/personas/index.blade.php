@@ -3,12 +3,9 @@
 @section('content')
     <div class="d-flex">
 
-        @include('components.sidebar')
+           <div class="flex-grow-1">
 
-        <div class="flex-grow-1">
-
-            @include('components.topbar')
-
+           
             <main class="p-4">
 
                 <div class="d-flex justify-content-between mb-3">
@@ -40,7 +37,7 @@
                     </div>
 
                 </form>
-                @include('components.alert-errors')
+                @include('components.ui.alert-errors')
 
                 <table class="table table-striped table-hover">
 

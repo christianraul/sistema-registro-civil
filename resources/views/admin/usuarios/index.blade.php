@@ -28,7 +28,7 @@
 
 
     </div>
-        @include('components.alert-errors')
+        @include('components.ui.alert-errors')
         <h4 class="section-title">Actividad Reciente</h4>
         <div class="table-card">
             <table class="main-table">
